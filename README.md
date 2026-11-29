@@ -390,6 +390,8 @@ sb domain
 
 依次做五件事：**建 80 站（ACME 验证）→ 签证书 → 铺伪装站点 → 建 `127.0.0.1:8001` 回落站 → 改节点配置并重启**。
 
+> 签发 CA **固定 Let's Encrypt**（`--server letsencrypt`，2026-11-29 起）：不跟随 acme.sh 出厂默认（ZeroSSL），避开 ZeroSSL 对新域名的 order 卡死；已有证书续期仍跟随各自记录的 CA，不受影响。
+
 非交互用法：
 
 ```sh
