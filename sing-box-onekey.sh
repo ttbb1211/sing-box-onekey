@@ -29,7 +29,7 @@
 set -u
 
 SB_FALLBACK_VERSION="1.14.3"          # GitHub API 不可用时的兜底版本
-SCRIPT_VER="2.5.1"                      # 本脚本自身版本(用于判断 sb 是否需要更新)
+SCRIPT_VER="2.5.2"                      # 本脚本自身版本(用于判断 sb 是否需要更新)
 CONF_DIR="/etc/sb-onekey"
 PARAMS="$CONF_DIR/params.env"
 BIN="/usr/local/bin/sb-onekey"        # sing-box 二进制(不是本脚本)
@@ -66,8 +66,9 @@ RED='\033[31m'; GRN='\033[32m'; CYN='\033[36m'; YLW='\033[33m'; NC='\033[0m'
 # ★ 颜色一律用「加粗 + 基本 8 色」(1;3x),不用 90-97 亮色、也不用 256 色 38;5;n
 #   实测:客户端会上报 TERM=xterm-256color,但 tput colors 只有 8、90-97 与 38;5 全被丢掉
 #   => 显示成默认白色。1;3x 是唯一到处都能渲染出彩色的写法。
-LCYN='\033[1;36m'; BLU='\033[1;34m'; MAG='\033[1;35m'; WHT='\033[1;37m'; DIM='\033[2m'
+LCYN='\033[1;36m'; BLU='\033[1;34m'; WHT='\033[1;37m'; DIM='\033[2m'
 LYEL='\033[1;33m'
+PNK='\033[38;5;212m'   # logo 第 4 行(粉,与 sing-box-debian 一致)
 ok()  { printf "${GRN}[OK]${NC} %s\n" "$1"; }
 info(){ printf "${CYN}[INFO]${NC} %s\n" "$1"; }
 warn(){ printf "${YLW}[警告]${NC} %s\n" "$1"; }
@@ -642,7 +643,7 @@ show_banner() {
         printf "${LCYN}%s${NC}\n" '  _____   _____  ____    ____'
         printf "${LCYN}%s${NC}\n" ' |_   _| |_   _| | __ )  | __ )'
         printf "${BLU}%s${NC}\n"  '   | |     | |   |  _ \  |  _ \'
-        printf "${MAG}%s${NC}\n"  '   | |     | |   | |_) | | |_) |'
+        printf "${PNK}%s${NC}\n"  '   | |     | |   | |_) | | |_) |'
         printf "${LYEL}%s${NC}\n" '   |_|     |_|   |____/  |____/'
         printf '\n'
     fi
