@@ -28,7 +28,7 @@
 set -u
 
 SB_FALLBACK_VERSION="1.14.3"          # GitHub API 不可用时的兜底版本
-SCRIPT_VER="2.4.3"                      # 本脚本自身版本(用于判断 sb 是否需要更新)
+SCRIPT_VER="2.4.4"                      # 本脚本自身版本(用于判断 sb 是否需要更新)
 CONF_DIR="/etc/sb-onekey"
 PARAMS="$CONF_DIR/params.env"
 BIN="/usr/local/bin/sb-onekey"        # sing-box 二进制(不是本脚本)
@@ -1908,32 +1908,28 @@ do_menu() {
         clear 2>/dev/null || true
         show_banner
         if [ -f "$PARAMS" ]; then
-            cat <<EOF
-
-${GRN}[1]${NC}  ${WHT}查看节点信息 / 分享链接${NC}       ${DIM}(sb -n)${NC}
-${GRN}[2]${NC}  ${WHT}修改节点配置${NC}                  ${DIM}(sb -e)${NC}
-${GRN}[3]${NC}  ${WHT}启用 / 停用协议(单个)${NC}         ${DIM}(sb -p)${NC}
-${GRN}[4]${NC}  ${WHT}重启服务${NC}                      ${DIM}(sb -s)${NC}
-${GRN}[5]${NC}  ${WHT}升级 sing-box${NC}                 ${DIM}(sb -v)${NC}
-${GRN}[6]${NC}  ${WHT}开启 BBR 加速${NC}                 ${DIM}(sb -b)${NC}
-${GRN}[7]${NC}  ${WHT}删除整个节点(保留 sb 命令)${NC}    ${DIM}(sb -r)${NC}
-${GRN}[8]${NC}  ${WHT}彻底卸载(连 sb 一起删)${NC}        ${DIM}(sb -u)${NC}
-${GRN}[9]${NC}  ${WHT}自建伪装站点${NC}                  ${DIM}(sb domain)${NC}
-${GRN}[10]${NC} ${WHT}体检(端口/证书/回落站)${NC}        ${DIM}(sb doctor)${NC}
-${GRN}[11]${NC} ${WHT}备份配置 / 回滚${NC}               ${DIM}(sb backup / sb rollback)${NC}
-${GRN}[12]${NC} ${WHT}伪装站点模板(tech/poetry)${NC}     ${DIM}(sb site)${NC}
-${GRN}[0]${NC}  ${WHT}退出${NC}
-
-EOF
+            printf '\n'
+            printf "${GRN}[1]${NC}  ${WHT}查看节点信息 / 分享链接${NC}       ${DIM}(sb -n)${NC}\n"
+            printf "${GRN}[2]${NC}  ${WHT}修改节点配置${NC}                  ${DIM}(sb -e)${NC}\n"
+            printf "${GRN}[3]${NC}  ${WHT}启用 / 停用协议(单个)${NC}         ${DIM}(sb -p)${NC}\n"
+            printf "${GRN}[4]${NC}  ${WHT}重启服务${NC}                      ${DIM}(sb -s)${NC}\n"
+            printf "${GRN}[5]${NC}  ${WHT}升级 sing-box${NC}                 ${DIM}(sb -v)${NC}\n"
+            printf "${GRN}[6]${NC}  ${WHT}开启 BBR 加速${NC}                 ${DIM}(sb -b)${NC}\n"
+            printf "${GRN}[7]${NC}  ${WHT}删除整个节点(保留 sb 命令)${NC}    ${DIM}(sb -r)${NC}\n"
+            printf "${GRN}[8]${NC}  ${WHT}彻底卸载(连 sb 一起删)${NC}        ${DIM}(sb -u)${NC}\n"
+            printf "${GRN}[9]${NC}  ${WHT}自建伪装站点${NC}                  ${DIM}(sb domain)${NC}\n"
+            printf "${GRN}[10]${NC} ${WHT}体检(端口/证书/回落站)${NC}        ${DIM}(sb doctor)${NC}\n"
+            printf "${GRN}[11]${NC} ${WHT}备份配置 / 回滚${NC}               ${DIM}(sb backup / sb rollback)${NC}\n"
+            printf "${GRN}[12]${NC} ${WHT}伪装站点模板(tech/poetry)${NC}     ${DIM}(sb site)${NC}\n"
+            printf "${GRN}[0]${NC}  ${WHT}退出${NC}\n"
+            printf '\n'
         else
-            cat <<EOF
-
-${GRN}[1]${NC}  ${WHT}安装节点${NC}                      ${DIM}(sb -i)${NC}
-${GRN}[2]${NC}  ${WHT}帮助${NC}                          ${DIM}(sb -h)${NC}
-${GRN}[3]${NC}  ${WHT}彻底卸载(连 sb 一起删)${NC}        ${DIM}(sb -u)${NC}
-${GRN}[0]${NC}  ${WHT}退出${NC}
-
-EOF
+            printf '\n'
+            printf "${GRN}[1]${NC}  ${WHT}安装节点${NC}                      ${DIM}(sb -i)${NC}\n"
+            printf "${GRN}[2]${NC}  ${WHT}帮助${NC}                          ${DIM}(sb -h)${NC}\n"
+            printf "${GRN}[3]${NC}  ${WHT}彻底卸载(连 sb 一起删)${NC}        ${DIM}(sb -u)${NC}\n"
+            printf "${GRN}[0]${NC}  ${WHT}退出${NC}\n"
+            printf '\n'
         fi
         check_self_version_quiet
         printf '请选择: '

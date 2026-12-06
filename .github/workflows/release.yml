@@ -32,6 +32,7 @@ jobs:
           # ★ 这张表要跟历史 Release 的实际标题保持一致，否则同步逻辑会把旧标题改成纯 tag 名。
           title_for() {
             case "$1" in
+              v2.4.4) echo "v2.4.4 — 修复菜单颜色码未解析（heredoc 改 printf）" ;;
               v2.4.3) echo "v2.4.3 — 界面美化：TTBB 彩色 logo + 黄色版本号/分割线 + 绿色 [n] 序号" ;;
               v2.4.2) echo "v2.4.2 — 菜单里直接按 y 升级（删除菜单项 9，提示行给 y/n）" ;;
               v2.4.1) echo "v2.4.1 — 签发 CA 固定 Let's Encrypt" ;;
